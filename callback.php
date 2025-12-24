@@ -47,8 +47,12 @@ if ($tokenData === false) {
     exit("Eerror al obtener el token");
 }
 
-if (!empty($tokenData->error)) {
-    setcookie("access_token", $tokenData->access_token, time() + 2592000, "/", "", false, true);
+if (isset($tokenData['error'])) {
+    exit("Error de autenticación: " . $tokenData['error']);
+}
+
+if (isset($tokenData['access_token'])) {
+    setcookie("access_token", $tokenData['access_token'], time() + 2592000, "/", "", false, true);
     header("Location: protected.php");
     exit();
 }

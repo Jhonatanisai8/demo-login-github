@@ -1,7 +1,7 @@
 <?php
 
 use GuzzleHttp\Client;
-use GussleHttp\Exception\RequestException;
+use GuzzleHttp\Exception\RequestException;
 use Dotenv\Dotenv;
 
 include './vendor/autoload.php';
@@ -25,7 +25,7 @@ function getUser()
             ]
         ]);
         if ($response->getStatusCode() == 200) {
-            return $response->getBody()->getContents();
+            return json_decode($response->getBody()->getContents());
         }
         return false;
     } catch (\Throwable $th) {
