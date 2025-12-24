@@ -9,10 +9,33 @@ include './vendor/autoload.php';
 $dotenv = Dotenv::createImmutable(__DIR__);
 $dotenv->load();
 
-function getUser() {}
+function getUser()
+{
+    if (!isset($_COOKIE['access_token'])) {
+        return false;
+    }
+
+    $apiURL = "https://api.github.com/user";
+    $cliente = new Client();
+    try {
+        $response = $cliente->get($apiURL, [
+            'headers' => [
+                'Authorization' => 'Bearer ' . $_COOKIE['access_token'],
+                'Accept' => 'application/json',
+            ]
+        ]);
+        if ($response->getStatusCode() == 200) {
+            return $response->getBody()->getContents();
+        }
+        return false;
+    } catch (\Throwable $th) {
+        return false;
+    }
+}
 
 $user = false;
 $user = getUser();
+var_dump($user);
 ?>
 
 <!DOCTYPE html>
