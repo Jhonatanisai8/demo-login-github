@@ -1,6 +1,39 @@
 <?php
+
 use GuzzleHttp\Client;
 use GussleHttp\Exception\RequestException;
 use Dotenv\Dotenv;
 
 include './vendor/autoload.php';
+
+$dotenv = Dotenv::createImmutable(__DIR__);
+$dotenv->load();
+
+function getUser() {}
+
+$user = false;
+$user = getUser();
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagina Protegida</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <div class="d-flex align-items-center justify-content-center min-vh-100">
+        <?php if (!empty($user)) : ?>
+        <?php else : ?>
+            <div class="alert alert-danger">Autenticacion Requirida</div>
+            <br>
+            <a href="signin.php" class="btn btn-primary btn-lg">Ir a Login</a>
+        <?php endif; ?>
+    </div>
+</body>
+
+</html>
